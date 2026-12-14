@@ -1,0 +1,63 @@
+# Statuspagina van Alkeides (Upptime: open source, draait op GitHub Actions en GitHub Pages).
+owner: alkeides-es
+repo: status
+
+sites:
+  # Zolang het wachtwoordslot aanstaat geeft de homepage 401; dat telt ook als "in de lucht".
+  # Haal 401 hier weg zodra het slot eraf is.
+  - name: Website
+    url: https://alkeides.es/
+    expectedStatusCodes:
+      - 200
+      - 401
+  # Altijd bereikbaar, ook achter het slot (RFC 9116)
+  - name: Beveiligingscontact (security.txt)
+    url: https://alkeides.es/.well-known/security.txt
+
+status-website:
+  # Eigen domein: CNAME status → alkeides-es.github.io in Cloudflare (DNS only)
+  cname: status.alkeides.es
+  logoUrl: https://raw.githubusercontent.com/alkeides-es/status/master/assets/alkeides.svg
+  name: Alkeides status
+  theme: dark
+  introTitle: "**Status van alkeides.es**"
+  introMessage: Deze pagina controleert de website van Alkeides elke paar minuten, onafhankelijk van onze eigen servers. De volledige geschiedenis is openbaar.
+  navbar:
+    - title: Status
+      href: /
+    - title: alkeides.es
+      href: https://alkeides.es/
+
+i18n:
+  activeIncidents: Lopende storingen
+  allSystemsOperational: Alles werkt naar behoren
+  incidentReport: "Storing #$NUMBER →"
+  activeIncidentSummary: Gemeld op $DATE, $POSTS berichten
+  incidentTitle: Storing $NUMBER
+  incidentDetails: Details van de storing
+  incidentFixed: Opgelost
+  incidentOngoing: Lopend
+  incidentOpenedAt: Gemeld op
+  incidentClosedAt: Opgelost op
+  incidentViewOnGitHub: Bekijk en volg op GitHub
+  incidentCommentSummary: Geplaatst op $DATE door $AUTHOR
+  incidentBack: ← Terug naar alle storingen
+  pastIncidents: Eerdere storingen
+  pastIncidentsResolved: Opgelost in $MINUTES minuten, $POSTS berichten
+  liveStatus: Actuele status
+  overallUptime: "Totale beschikbaarheid: $UPTIME"
+  overallUptimeTitle: Totale beschikbaarheid
+  averageResponseTime: "Gemiddelde reactietijd: $TIMEms"
+  averageResponseTimeTitle: Gemiddelde reactietijd
+  sevelDayResponseTime: Reactietijd over 7 dagen
+  responseTimeMs: Reactietijd (ms)
+  up: In de lucht
+  down: Onbereikbaar
+  degraded: Traag
+  loading: Laden
+  footer: Deze pagina is [open source]($REPO) en draait op [Upptime](https://upptime.js.org)
+  errorTitle: Er ging iets mis
+  errorIntro: De actuele status kon niet worden opgehaald.
+  errorText: Probeer het over een paar minuten opnieuw.
+  errorHome: Naar de startpagina
+  locale: nl-NL
